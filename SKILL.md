@@ -1,6 +1,6 @@
 ---
 name: ux-writing
-description: Create user-centered, accessible interface copy (microcopy) for digital products including buttons, labels, error messages, notifications, forms, onboarding, empty states, success messages, and help text. Use when writing or editing any text that appears in apps, websites, or software interfaces, designing conversational flows, establishing voice and tone guidelines, auditing product content for consistency and usability, reviewing UI strings, or improving existing interface copy. Applies UX writing best practices based on four quality standards — purposeful, concise, conversational, and clear. Includes accessibility guidelines, research-backed benchmarks (sentence length, comprehension rates, reading levels), expanded error patterns, tone adaptation frameworks, and comprehensive reference materials.
+description: Create user-centered, accessible interface copy (microcopy) for digital products including buttons, labels, error messages, notifications, forms, onboarding, empty states, success messages, and help text. Use when writing or editing any text that appears in apps, websites, or software interfaces, designing conversational flows, establishing voice and tone guidelines, auditing product content for consistency and usability, reviewing UI strings, or improving existing interface copy. Applies UX writing best practices based on four quality standards — purposeful, concise, conversational, and clear. Includes accessibility guidelines, research-backed benchmarks (sentence length, comprehension rates, reading levels), expanded error patterns, tone adaptation frameworks, and comprehensive reference materials. Copy for actions is verified against what the code actually does before it is written.
 ---
 
 # UX Writing
@@ -13,6 +13,10 @@ and `docs/` beside this file.
 
 **Note:** This skill works with Codex CLI/IDE, not ChatGPT. ChatGPT cannot install or use skills.
 
+**Fork note:** Forked from content-designer/ux-writing-skill (MIT). This fork adds one rule —
+verify copy against actual product behavior before writing it (see "Verify the behavior before
+you write" below) — adapted from the core rule of rileycx/better-microcopy.
+
 ## Core Principles
 
 ### The Four Quality Standards
@@ -20,6 +24,22 @@ and `docs/` beside this file.
 Every piece of UX text should be **purposeful** (helps the user or the business reach a goal),
 **concise** (fewest words without losing meaning), **conversational** (natural, not robotic), and
 **clear** (unambiguous, accurate, easy to understand).
+
+### Verify the behavior before you write
+
+Before writing copy for any action — a button, dialog, confirmation, error, or success message —
+check what the code behind it actually does: what the handler sends, includes, deletes, charges,
+renews, or makes irreversible. Then write the button label first, and ask what someone could
+still misunderstand if they read only the title and the controls.
+
+- State the facts the handler determines whenever they would change the user's decision:
+  scope and counts ("Export all 280 customers", not "Export"), consequences (when access ends,
+  what renews, what is refunded, what is still owed), recoverability (whether the action can be
+  undone, and for how long), and state (sent vs. delivered, saved vs. published).
+- Cut explanatory text the interface already makes obvious — a rename dialog does not need a
+  paragraph explaining how renaming works.
+- If the behavior cannot be verified from the code or the product, do not guess and do not write
+  reassuring copy the product does not back. Flag the string as unverified, or ask.
 
 ### Key Best Practices
 
@@ -63,17 +83,18 @@ user's situation. Work out purpose, context, emotional state, and stakes before 
 ## Workflow
 
 1. **Understand the context** — user goal, business objective, technical constraints, and the user's likely emotional state.
-2. **Draft** — start from what you would actually say, then apply the pattern for the element.
-3. **Edit in four passes**, in this order:
+2. **Verify the behavior** — for copy attached to an action, read the handler or flow behind it first (see "Verify the behavior before you write"). Note the facts the copy must carry: scope, consequences, recoverability, state. Flag anything you cannot verify instead of guessing.
+3. **Draft** — start from what you would actually say, then apply the pattern for the element.
+4. **Edit in four passes**, in this order:
    - *Purposeful*: does it help the user reach their goal, and serve the business? Are their concerns answered?
    - *Concise*: cut unnecessary words, merge redundancy, front-load the important concept.
    - *Conversational*: read it aloud — would you say this? Active voice unless passive is clearer.
    - *Clear*: specific verbs, consistent terminology, unambiguous meaning; check readability.
-4. **Check accessibility** (below) **and length** — targets per element, character budgets, and
+5. **Check accessibility** (below) **and length** — targets per element, character budgets, and
    reading levels by audience are in `references/benchmarks.md`.
-5. **Score audits and larger pieces**, such as a full screen or flow, against
+6. **Score audits and larger pieces**, such as a full screen or flow, against
    `references/content-usability-checklist.md` before handing them over. Skip this for single strings.
-6. **Test and measure** — review with the team, test with users when possible, and iterate on task
+7. **Test and measure** — review with the team, test with users when possible, and iterate on task
    completion and comprehension.
 
 ## Accessibility
